@@ -1,5 +1,8 @@
 class Solution:
     def missingNumber(self, nums: list[int]) -> int:
         n = len(nums)
-        return (n*(n+1))//2 - sum(nums)
-        
+        expSum = n*(n+1)//2
+        actualSum = 0
+        for num in nums:
+            actualSum+= num
+        return expSum - actualSum
