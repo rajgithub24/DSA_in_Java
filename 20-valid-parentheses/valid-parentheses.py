@@ -4,16 +4,11 @@ class Solution:
         bracket_map = {
             "}" : "{", ")" : "(", "]" : "["
         }
-        open_bracket = set(["(", "[", "{"])
-        for x in s:
-            if x in open_bracket:
-                stack.append(x)
-            elif stack and stack[-1] == bracket_map[x]:
-                stack.pop()
+        for char in s:
+            if char in bracket_map:
+                if not stack or stack.pop() != bracket_map[char]:
+                    return False
             else:
-                return False
-        if stack:
-            return False
-        else:
-            return True
+                stack.append(char)
+        return not stack
         
