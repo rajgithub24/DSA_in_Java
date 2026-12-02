@@ -5,10 +5,15 @@
 #         self.next = next
 class Solution:
     def reverseList(self, head: ListNode | None) -> ListNode | None:
-        if head is None or head.next is None:
-            return head
-        left = self.reverseList(head.next)
-        head.next.next = head
-        head.next = None
-        return left
+        temp = head
+        stack = []
+        while temp is not None:
+            stack.append(temp.val)
+            temp = temp.next
+        temp = head
+        while temp is not None:
+            e = stack.pop()
+            temp.val = e
+            temp = temp.next
+        return head
         
