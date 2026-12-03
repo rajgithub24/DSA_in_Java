@@ -13,9 +13,7 @@ class Solution:
             last = last.next
             l+= 1
         l+= 1
-        k = (k%l)
-        if k == 0:
-            return head
+        k = k%l
         curr = head
         for _ in range(l-k-1):
             curr = curr.next
@@ -23,4 +21,3 @@ class Solution:
         head = curr.next
         curr.next = None
         return head
-        
