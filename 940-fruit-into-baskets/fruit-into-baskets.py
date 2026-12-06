@@ -1,14 +1,16 @@
 class Solution:
     def totalFruit(self, fruits: list[int]) -> int:
-        basket = {}
-        res, l = 0, 0
-        for r in range(len(fruits)):
-            basket[fruits[r]] = basket.get(fruits[r], 0) + 1
-            while len(basket) > 2:
-                basket[fruits[l]] -= 1
-                if basket[fruits[l]] == 0:
-                    del basket[fruits[l]]
-                l+= 1
-            res = max(res, r-l+1)
-        return res
-        
+        my_dict = {}
+        n = len(fruits)
+        left, right, maxi = 0, 0, 0
+        while right < n:
+            my_dict[fruits[right]] = my_dict.get(fruits[right], 0) + 1
+            if len(my_dict) > 2:
+                my_dict[fruits[left]]-= 1
+                if my_dict[fruits[left]] == 0:
+                    del my_dict[fruits[left]]
+                left+= 1
+            if len(my_dict) <= 2:
+                maxi = max(maxi, right-left+1)
+            right+= 1
+        return maxi
