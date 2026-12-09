@@ -1,15 +1,14 @@
 class Solution:
     def searchInsert(self, nums: list[int], target: int) -> int:
-        n = len(nums)
-        lb = n
         low = 0
+        n = len(nums)
         high = n-1
         while low <= high:
-            mid = (low + high)//2
-            if nums[mid] >= target:
-                lb = mid
-                high = mid-1
+            mid = low + (high - low)//2
+            if target == nums[mid]:
+                return mid
+            elif nums[mid] < target:
+                low = mid + 1
             else:
-                low = mid+1
-        return lb
-        
+                high = mid - 1
+        return low
