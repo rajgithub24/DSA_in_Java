@@ -7,7 +7,7 @@ class Solution:
             while stack and stack[-1] <= nums2[i]:
                 stack.pop()
             if len(stack) == 0:
-                ans[nums2[i]]=-1
+                ans[nums2[i]] = -1
             else:
                 ans[nums2[i]] = stack[-1]
             stack.append(nums2[i])
