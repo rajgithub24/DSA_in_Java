@@ -1,10 +1,11 @@
 class Solution:
     def dailyTemperatures(self, temperatures: list[int]) -> list[int]:
+        n = len(temperatures)
+        ans = [0]*n
         stack = []
-        ans = [0]*len(temperatures)
-        for i, t in enumerate(temperatures):
-            while stack and t > stack[-1][0]:
-                stackT, idx = stack.pop()
-                ans[idx] = (i - idx)
-            stack.append([t, i])
+        for i in range(n):
+            while stack and temperatures[i] > temperatures[stack[-1]]:
+                j = stack.pop()
+                ans[j] = i - j
+            stack.append(i)
         return ans
